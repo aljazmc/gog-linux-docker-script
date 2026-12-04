@@ -92,17 +92,32 @@ game directly. Running `./project.sh` without a command prints the usage.
 ## Tests
 
 ```sh
-bash tests/test_project.sh
-shellcheck project.sh tests/*.sh
+bash tests/run.sh                    # every test, in seconds, without Docker
+bash tests/run.sh tests/integration  # one folder of them
+.github/coverage.sh project.sh       # the same under kcov: how much of project.sh they run
+.github/test_per_fix.sh              # every fix since 4 December 2026 has a test
 ```
 
-`tests/test_project.sh` checks that `project.sh` answers an unknown command
-with its usage, and that `start` refuses to run without a GOG installer next
-to it, before it writes `docker-compose.yml` or runs a container. It runs on
-a copy of `project.sh` in a temporary folder, with `docker` replaced by a
-stand-in that records its calls. The
-[lint](.github/workflows/lint.yml) workflow runs ShellCheck on every push and
-pull request.
+Each test is a script of its own, `tests/**/test_*.sh`, named after what it
+checks and filed by what it tests:
+
+- `tests/unit/project/`: the usage, the checks for GNU/Linux and the compose
+  plugin with their exit codes, the compose file `start` writes or keeps,
+  `start` without an installer, and what `clean` removes and keeps.
+- `tests/integration/start/`: a whole `start` with a stand-in GOG installer,
+  `tests/fixtures/gog_fake_game_1.0.sh`, that installs a fake game whose
+  `start.sh` records its launch; and a second `start` that launches it
+  without installing it again.
+- `tests/unit/github/`: the check of a test per fix.
+
+They run `project.sh` in a temporary folder, with `docker` replaced by a
+stand-in (`tests/helpers/`) that records its calls and runs what
+`docker compose run` would run in the container right there. CI runs the
+tests, [ShellCheck](https://www.shellcheck.net/) on every script and test, the
+coverage with [kcov](https://github.com/SimonKagstrom/kcov), in its job
+summary, and the check of a test per fix on every push and pull request, see
+[.github/workflows/ci.yml](.github/workflows/ci.yml). `gh act` runs the same
+jobs on localhost in `aljazmc/actions-debian` (see `.actrc`).
 
 ## License
 
