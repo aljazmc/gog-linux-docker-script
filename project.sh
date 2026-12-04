@@ -4,14 +4,14 @@
 
 if [[ "$OSTYPE" != "linux-gnu"* ]]; then
     echo "Script runs only on GNU/Linux OS. Exiting..."
-    exit
+    exit 1
 fi
 
 ## Check if Docker compose plugin is installed
 
 if ! docker compose version >/dev/null 2>&1; then
     echo "Compose plugin is not installed. Exiting..."
-    exit
+    exit 1
 fi
 
 ## Variables
@@ -29,6 +29,7 @@ clean() {
         ! -name ".github" \
         ! -name "tests" \
         ! -name ".gitignore" \
+        ! -name "CONTRIBUTING.md" \
         ! -name "LICENSE" \
         ! -name "README.md" \
         ! -name "printscreen.png" \
