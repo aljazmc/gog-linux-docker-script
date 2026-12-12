@@ -26,8 +26,6 @@ clean() {
     fi
     find . -mindepth 1 -maxdepth 1 \
         ! -name ".git" \
-        ! -name ".github" \
-        ! -name "tests" \
         ! -name ".gitignore" \
         ! -name "CONTRIBUTING.md" \
         ! -name "LICENSE" \

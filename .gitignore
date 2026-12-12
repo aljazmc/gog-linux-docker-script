@@ -5,12 +5,3 @@
 !README.md
 !printscreen.png
 !project.sh
-
-!tests/
-!tests/**/
-!tests/**/*.sh
-!.github/
-!.github/*.sh
-!.github/workflows/
-!.github/workflows/*.yml
-!.github/dependabot.yml

@@ -1,6 +1,5 @@
 # gog-linux-docker-script
 
-[![CI](https://github.com/aljazmc/gog-linux-docker-script/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/gog-linux-docker-script/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ed?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![GOG](https://img.shields.io/badge/GOG-Linux%20games-86328a?logo=gogdotcom&logoColor=white)](https://www.gog.com/)
@@ -88,36 +87,6 @@ game directly. Running `./project.sh` without a command prints the usage.
   `xhost +local:` first.
 - **Reinstall the game**: delete the `GOG Games` folder (or run
   `./project.sh clean`) and run `./project.sh start` again.
-
-## Tests
-
-```sh
-bash tests/run.sh                    # every test, in seconds, without Docker
-bash tests/run.sh tests/integration  # one folder of them
-.github/coverage.sh project.sh       # the same under kcov: how much of project.sh they run
-.github/test_per_fix.sh              # every fix since 4 December 2026 has a test
-```
-
-Each test is a script of its own, `tests/**/test_*.sh`, named after what it
-checks and filed by what it tests:
-
-- `tests/unit/project/`: the usage, the checks for GNU/Linux and the compose
-  plugin with their exit codes, the compose file `start` writes or keeps,
-  `start` without an installer, and what `clean` removes and keeps.
-- `tests/integration/start/`: a whole `start` with a stand-in GOG installer,
-  `tests/fixtures/gog_fake_game_1.0.sh`, that installs a fake game whose
-  `start.sh` records its launch; and a second `start` that launches it
-  without installing it again.
-- `tests/unit/github/`: the check of a test per fix.
-
-They run `project.sh` in a temporary folder, with `docker` replaced by a
-stand-in (`tests/helpers/`) that records its calls and runs what
-`docker compose run` would run in the container right there. CI runs the
-tests, [ShellCheck](https://www.shellcheck.net/) on every script and test, the
-coverage with [kcov](https://github.com/SimonKagstrom/kcov), in its job
-summary, and the check of a test per fix on every push and pull request, see
-[.github/workflows/ci.yml](.github/workflows/ci.yml). `gh act` runs the same
-jobs on localhost in `aljazmc/actions-debian` (see `.actrc`).
 
 ## License
 
