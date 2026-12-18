@@ -53,7 +53,7 @@ if [[ ! -f docker-compose.yml ]]; then
     cat <<EOF> docker-compose.yml
 services:
     gogplay:
-        image: aljazmc/x11-debian
+        image: aljazmc/x11-debian:1.8.12-20261217@sha256:3e11c6e2cde94cebe272f187792f6b80b5ce3cd16066fb8eab9c0c7d7eb6c9fe
         user: $PROJECT_UID:$PROJECT_GID
         working_dir: /home/x11
         volumes:
