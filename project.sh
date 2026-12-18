@@ -21,18 +21,21 @@ PROJECT_GID=$(id -g)
 
 clean() {
 
+    ## always in the project, wherever the script is run from: it removes the
+    ## files of its folder
+    cd "$(dirname "$(realpath "$0")")" || exit 1
+
     if [[ -f docker-compose.yml ]]; then
-        docker compose down -v --rmi all --remove-orphans
+        docker compose --progress quiet down -v --rmi all --remove-orphans
     fi
-    find . -mindepth 1 -maxdepth 1 \
-        ! -name ".git" \
-        ! -name ".gitignore" \
-        ! -name "CONTRIBUTING.md" \
-        ! -name "LICENSE" \
-        ! -name "README.md" \
-        ! -name "printscreen.png" \
-        ! -name "*.sh" \
-        -exec rm -rf {} +
+    # only what start writes: docker-compose.yml and the empty .Xauthority
+    # Docker makes to mount the real one on; the installers, the installed
+    # games in GOG Games and whatever the games write to this folder, their
+    # home, as saved games in .config, .local or .cache, stay
+    rm -f docker-compose.yml
+    if [[ -f .Xauthority && ! -s .Xauthority ]]; then
+        rm -f .Xauthority
+    fi
 
 }
 

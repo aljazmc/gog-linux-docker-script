@@ -47,11 +47,7 @@ so the game lands in `GOG Games` in this folder. From then on,
 | Command | What it does |
 | --- | --- |
 | `./project.sh start` | installs the game if there is no `GOG Games` folder yet, then starts it |
-| `./project.sh clean` | removes the container, its image, the game and all other files, except the installers |
-
-> [!CAUTION]
-> `clean` deletes everything in the folder but the files of this repository and
-> the `.sh` files, **including saved games** kept there. Back them up first.
+| `./project.sh clean` | removes the container, its image and `docker-compose.yml`; the installers, the installed games in `GOG Games` and the saved games stay |
 
 ## How it works
 
